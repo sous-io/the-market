@@ -32,18 +32,24 @@ sources, never the compiled copies. This file is `.sous/memories/project.tpl.md`
 
 ## Mirrored Content
 
-- **The recipes are generated.** Never edit a mirrored recipe by hand: the next sync overwrites it.
-  Change the importer or the sources configuration instead; a fix to the content itself goes
-  upstream.
-- **Every source is listed in the sources configuration**, including the ones that must never be
-  mirrored, which are marked as forbidden with the reason. Look a source up there before adding it.
-- **A source is mirrored only under a license that permits redistribution.** Content with no
-  license, or a license that forbids redistribution, is forbidden. Each recipe carries its upstream
-  license text and copyright notice, and names the upstream repository and commit it came from;
-  under Apache-2.0 every converted file also says it was changed.
+- **The recipes are generated.** Never edit anything under `recipes/<namespace>/<recipe>/` by hand:
+  the next sync overwrites it. Change the importer (`market/sync.mjs`) or the sources configuration
+  (`market/sources.jsonc`) instead; a fix to the content itself goes upstream.
+- **Every source is listed in the sources configuration**, including the items that must never be
+  mirrored, marked `forbidden` with the reason. Look a source up there before adding it. The README
+  section "How the mirror works" has the steps for adding one.
+- **A source is mirrored only under a license that permits redistribution.** This is settled once, by
+  a person, when the source or item is added. NEVER add license checks to the sync (the user's ruling,
+  2026-12-28: "we will not actively check licenses"). Each recipe carries its upstream license text
+  and a `MIRROR.md` naming the upstream repository and commit; a file the importer changes must say it
+  was changed (today it changes none).
+- **The sync never raises a major version**, and it publishes without review (the user's direction,
+  2026-12-28: "when found, we pull them in and publish them").
+- **The sync workflow runs the release itself.** GitHub starts no workflow for a push made with a
+  workflow's own token, so `sous-release.yml` never runs for the sync's commits.
 - **Never imply endorsement.** A namespace, recipe or description names its origin plainly ("from
-  stablyai/orca") and never reads as the upstream author's own product. Never use "Claude" or
-  "Anthropic" as a namespace or recipe name: Anthropic's trademark guidelines require written
-  permission.
+  stablyai/orca") and never reads as the upstream author's own product. The `anthropic` namespace is
+  named so by the user's ruling (2026-12-28), on the condition that its README and descriptions say
+  that this is not Anthropic and that Anthropic has not sanctioned the mirror; keep that disclaimer.
 - **This repository is public.** Every recipe, commit and pull request here is public, so examples
   use fictional people, projects and paths (such as `/home/ada`).

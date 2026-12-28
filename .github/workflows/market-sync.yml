@@ -1,0 +1,91 @@
+# Mirrors the upstream sources in market/sources.jsonc and publishes what changed.
+#
+# It publishes by itself instead of leaving that to sous-release.yml: GitHub starts no workflow for a
+# push made with a workflow's own token, so the release workflow never sees the commit made here.
+#
+# What needs a person (a new upstream item, an item removed upstream, a failure) goes into one issue,
+# which is rewritten by every run and closed by the first run that needs nothing.
+
+name: market sync
+
+on:
+  schedule:
+    - cron: "17 6,18 * * *"
+  workflow_dispatch:
+
+# Shared with the release job, so the two never push to main at the same time.
+concurrency:
+  group: publish-recipes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    name: Mirror and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Always main, even when started by hand from another branch.
+          ref: main
+          # The whole history and its tags: a version rises only when its last one was released.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read every source and rewrite the recipes that changed
+        id: sync
+        # A source that failed was left as it was, so the others still publish; the last step fails the run.
+        continue-on-error: true
+        run: node market/sync.mjs --report "$RUNNER_TEMP/attention.md"
+      - name: Commit what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Forced, because a mirrored folder may hold a .gitignore of its own.
+          git add --all --force recipes
+          if git diff --cached --quiet; then
+            echo "Nothing changed upstream."
+          else
+            git commit --quiet -m "Sync recipes from their upstream sources"
+            git show --stat --format=%s HEAD | tail -n 40
+          fi
+      - name: Check every recipe
+        run: npx --yes @sous-io/sous repo release --check
+      - name: Publish every new version
+        # Runs even with nothing new, so a release an earlier run could not finish is finished here.
+        run: npx --yes @sous-io/sous repo release --ci --push --yes
+      - name: Update the issue about what needs a person
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FAILED: ${{ job.status == 'failure' || steps.sync.outcome == 'failure' }}
+        run: |
+          title="The market sync needs attention"
+          body="$RUNNER_TEMP/attention.md"
+          touch "$body"
+          if [ "$FAILED" = "true" ]; then
+            echo "- **The last sync run failed.** See its log." >> "$body"
+          fi
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number,title \
+            --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -s "$body" ]; then
+            printf '\nWritten by [this sync run](%s). Every run rewrites this text, and closes the issue when nothing is left.\n' \
+              "$RUN_URL" >> "$body"
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$body"
+            else
+              gh issue create --title "$title" --body-file "$body"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "The last sync run needs nothing: $RUN_URL"
+          fi
+      - name: Fail when a source could not be synced
+        if: steps.sync.outcome == 'failure'
+        run: exit 1

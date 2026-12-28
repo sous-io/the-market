@@ -1,5 +1,7 @@
 # Release automation for this sous recipe repository.
 #
+# The sync of the mirrored recipes is market-sync.yml, which publishes by itself.
+#
 # Two jobs, both running the sous CLI straight from npm so nothing needs to be
 # installed into this repository:
 #
@@ -42,11 +44,17 @@ jobs:
           node-version: 22
       - name: Validate every manifest, the index and the tags
         run: npx --yes @sous-io/sous repo release --check
+      - name: Test the importer
+        run: node --test market/sync.test.mjs
 
   release:
     name: Publish recipes
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    # Shared with market-sync.yml, so the two never push to main at the same time.
+    concurrency:
+      group: publish-recipes
+      cancel-in-progress: false
     permissions:
       # Needed to push the release commit and the new tags.
       contents: write

@@ -6,4 +6,10 @@ contribute: https://github.com/sous-io/the-market/blob/main/CONTRIBUTING.md
 namespaces:
   orca:
     description: The agent skills of the Orca IDE (stablyai/orca), mirrored from its repository.
-recipes: []
+  anthropic:
+    description: >-
+      Skills and Claude Code plugins published by Anthropic, mirrored as a convenience for sous users.
+      This is not Anthropic, and the mirror is not made, endorsed or sanctioned by Anthropic.
+recipes:
+  - recipes/orca/*
+  - recipes/anthropic/*
