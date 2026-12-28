@@ -8,9 +8,12 @@ namespaces:
     description: The agent skills of the Orca IDE (stablyai/orca), mirrored from its repository.
   anthropic:
     description: Skills and Claude Code plugins published by Anthropic, mirrored as a convenience for sous users. This is not Anthropic, and the mirror is not made, endorsed or sanctioned by Anthropic.
+  the-market:
+    description: The Market's own recipe, which tells agents what this repository is and how to use it.
 recipes:
   - recipes/orca/*
   - recipes/anthropic/*
+  - recipes/the-market/*
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
   generatedAt: 2026-12-28T11:11:16.253Z
