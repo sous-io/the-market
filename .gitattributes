@@ -2,3 +2,6 @@
 # Sous hashes recipe files byte for byte, so every checkout keeps LF line endings.
 * text=auto eol=lf
 # <<< sous managed: recipe-repository
+
+# Mirrored files keep the exact bytes upstream published, line endings included.
+recipes/** -text
