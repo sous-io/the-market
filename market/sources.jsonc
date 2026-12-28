@@ -1,0 +1,160 @@
+// The upstream sources this repository mirrors. `node market/sync.mjs` reads this file; see README.md,
+// "How the mirror works". Comments must be on lines of their own.
+//
+// Each source:
+//   id            The name `--source` takes.
+//   repository    The upstream git repository; its default branch is read.
+//   origin        How recipes name the source, as owner/repository.
+//   namespace     The sous namespace its recipes go into.
+//   kind          What one item is: "skill" (a folder with SKILL.md) or "plugin" (a Claude Code plugin).
+//   paths         The upstream folders whose sub-folders are the items.
+//   license       The SPDX ID the items are published under. It is settled when the source is added; the
+//                 sync never checks licenses.
+//   extraFiles    Files added to every item, such as a license text the item's folder lacks. `from` is a
+//                 path in the upstream repository, or, after "market:", in this folder.
+//   newItems      What happens to an upstream item missing from `items`: "mirror" it, or "report" it in
+//                 the sync's issue until somebody adds it here.
+//   disclaimer    A sentence added to every recipe's description and notice.
+//   items         Settings by upstream folder name; {} mirrors the item as it is.
+//     recipe      A recipe name different from the upstream folder name.
+//     license, extraFiles   Replace the source's own.
+//     excluded    Not mirrored by choice, with the reason.
+//     forbidden   Must NEVER be mirrored, with the reason.
+{
+  "sources": [
+    {
+      "id": "orca",
+      "repository": "https://github.com/stablyai/orca",
+      "origin": "stablyai/orca",
+      "namespace": "orca",
+      "kind": "skill",
+      "paths": ["skills"],
+      "license": "MIT",
+      "extraFiles": [{ "from": "LICENSE", "to": "LICENSE" }],
+      "newItems": "mirror",
+      "items": {
+        "linear-tickets": { "excluded": "The upstream text calls it a \"Legacy bundled name for `orca-linear`\"." },
+        "orca-emulator": {
+          "license": "MIT AND Apache-2.0",
+          "extraFiles": [
+            { "from": "LICENSE", "to": "LICENSE" },
+            { "from": "market:licenses/Apache-2.0.txt", "to": "LICENSE-APACHE-2.0" }
+          ]
+        },
+        "orca-emulator-android": {
+          "license": "MIT AND Apache-2.0",
+          "extraFiles": [
+            { "from": "LICENSE", "to": "LICENSE" },
+            { "from": "market:licenses/Apache-2.0.txt", "to": "LICENSE-APACHE-2.0" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anthropic-skills",
+      "repository": "https://github.com/anthropics/skills",
+      "origin": "anthropics/skills",
+      "namespace": "anthropic",
+      "kind": "skill",
+      "paths": ["skills"],
+      "license": "Apache-2.0",
+      "extraFiles": [{ "from": "THIRD_PARTY_NOTICES.md", "to": "THIRD_PARTY_NOTICES.md" }],
+      "newItems": "report",
+      "disclaimer": "Not made, endorsed or sanctioned by Anthropic.",
+      "items": {
+        "academy-guide": {},
+        "algorithmic-art": {},
+        "brand-guidelines": {},
+        "canvas-design": {},
+        "claude-api": {},
+        "discernment-nudge": {},
+        "doc-coauthoring": {"forbidden": "No license: the folder has no LICENSE.txt, and the repository has none that covers it."},
+        "docx": {},
+        "frontend-design": {},
+        "internal-comms": {},
+        "mcp-builder": {},
+        "pdf": {},
+        "pptx": {},
+        "skill-creator": {},
+        "slack-gif-creator": {},
+        "theme-factory": {},
+        "web-artifacts-builder": {},
+        "webapp-testing": {},
+        "xlsx": {}
+      }
+    },
+    // The marketplace also lists 261 plugins that live in other companies' repositories. They are not
+    // mirrored: each has its own license, and none is Anthropic's.
+    {
+      "id": "anthropic-plugins",
+      "repository": "https://github.com/anthropics/claude-plugins-official",
+      "origin": "anthropics/claude-plugins-official",
+      "namespace": "anthropic",
+      "kind": "plugin",
+      "paths": ["plugins", "external_plugins"],
+      "license": "Apache-2.0",
+      "extraFiles": [],
+      "newItems": "report",
+      "disclaimer": "Not made, endorsed or sanctioned by Anthropic.",
+      "items": {
+        "agent-sdk-dev": {},
+        "asana": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "champion-kit": {},
+        "clangd-lsp": {},
+        "claude-code-setup": {},
+        "claude-for-manufacturing": {"excluded": "Not listed in the marketplace, and has no plugin.json."},
+        "claude-md-management": {},
+        "claude-security": {"forbidden": "Proprietary license: it forbids to \"distribute, publish, sublicense, sell, or otherwise make the Plugin or any modified version of it available to any third party\"."},
+        "code-modernization": {},
+        "code-review": {},
+        "code-simplifier": {},
+        "commit-commands": {},
+        "context7": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "csharp-lsp": {},
+        "cwc-makers": {},
+        "discord": {},
+        "example-plugin": {"excluded": "Not listed in the marketplace; an example for plugin authors."},
+        "explanatory-output-style": {},
+        "fakechat": {},
+        "feature-dev": {},
+        "firebase": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "frontend-design": {"recipe": "frontend-design-plugin"},
+        "github": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "gitlab": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "gopls-lsp": {},
+        "hookify": {},
+        "imessage": {},
+        "jdtls-lsp": {},
+        "kotlin-lsp": {},
+        "laravel-boost": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "learning-output-style": {},
+        "linear": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "lua-lsp": {},
+        "math-olympiad": {},
+        "math-proof": {},
+        "mcp-server-dev": {},
+        "mcp-tunnels": {},
+        "php-lsp": {},
+        "playground": {},
+        "playwright": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "plugin-dev": {},
+        "pr-review-toolkit": {},
+        "project-artifact": {},
+        "pyright-lsp": {},
+        "ralph-loop": {},
+        "receipts": {},
+        "ruby-lsp": {},
+        "rust-analyzer-lsp": {},
+        "security-guidance": {},
+        "serena": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "session-report": {},
+        "skill-creator": {"recipe": "skill-creator-plugin"},
+        "swift-lsp": {},
+        "telegram": {},
+        "terraform": {"forbidden": "No license: a third party's plugin, stored in the marketplace with no license file."},
+        "theme-examples": {},
+        "typescript-lsp": {}
+      }
+    }
+  ]
+}
