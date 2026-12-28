@@ -1,0 +1,19 @@
+# the-market/about
+#
+# Written by hand, unlike every other recipe here: market/sync.mjs writes only
+# the namespaces listed in market/sources.jsonc, so the sync leaves it alone.
+# One short memory, because it loads in every session of every subscriber.
+formatVersion: 1
+
+namespace: the-market
+name: about
+version: 1.0.0
+
+description: >-
+  Tells an agent what The Market (sous-io/the-market) is, when to look there
+  for a skill or plugin, and how to subscribe to what it finds.
+
+contents:
+  - kind: memories
+    include:
+      - memories/*.md

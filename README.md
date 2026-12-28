@@ -4,7 +4,7 @@ A [sous](https://github.com/sous-io/sous) recipe repository that mirrors agent c
 outside sous (skills, subagents and plugins from other tools' registries and marketplaces) and
 repackages it as sous recipes, so a sous project can subscribe to it like any other recipe.
 
-No recipe here is written by hand. Twice a day a workflow reads a list of upstream sources, checks
+Every recipe here is generated, except `the-market/about`. Twice a day a workflow reads a list of upstream sources, checks
 each one for changes, converts what changed into recipes, and publishes them. Each recipe says
 where it came from: the upstream repository, the commit it was taken from, and the license it is
 published under, with that license's text beside it.
@@ -21,6 +21,9 @@ sync.
 | `anthropic` | 18 skills from [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | `anthropic` | 44 Claude Code plugins from [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
 
+`the-market/about` is this repository's own recipe, written by hand: one short memory that tells an
+agent what The Market is and how to use it.
+
 - **We are not Anthropic.** The `anthropic` namespace is a convenience for sous users; it is not
   made, endorsed or sanctioned by Anthropic. See
   [recipes/anthropic/README.md](recipes/anthropic/README.md).
@@ -36,6 +39,7 @@ In any project that has a sous config:
 
 ```bash
 sous repo add https://github.com/sous-io/the-market
+sous subscription add the-market/about           # tells your agents what The Market is
 sous subscription add orca                       # every Orca skill
 sous subscription add anthropic/pdf              # one skill
 sous subscription add anthropic/commit-commands  # one plugin
