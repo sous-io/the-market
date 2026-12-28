@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: agent-sdk-dev
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the agent-sdk-dev Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Claude Agent SDK Development Plugin"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/agent-sdk-dev."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/agent-sdk-dev

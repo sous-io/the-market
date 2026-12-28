@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: imessage
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the imessage Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. iMessage channel for Claude Code — reads chat.db directly, sends via AppleScript."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under external_plugins/imessage."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: external_plugins/imessage

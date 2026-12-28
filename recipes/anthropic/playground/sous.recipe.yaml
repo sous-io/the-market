@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: playground
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the playground Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Creates interactive HTML playgrounds — self-contained single-file explorers with visual controls, live preview, and prompt output with copy button"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/playground."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/playground

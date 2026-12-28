@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: pyright-lsp
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the pyright-lsp Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Python language server (Pyright) for type checking and code intelligence"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/pyright-lsp."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/pyright-lsp

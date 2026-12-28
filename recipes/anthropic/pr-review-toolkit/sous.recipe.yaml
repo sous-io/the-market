@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: pr-review-toolkit
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the pr-review-toolkit Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/pr-review-toolkit."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/pr-review-toolkit

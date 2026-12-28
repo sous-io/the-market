@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: theme-factory
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the theme-factory skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Toolkit for styling artifacts with a theme."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/theme-factory."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/theme-factory

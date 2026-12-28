@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: web-artifacts-builder
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the web-artifacts-builder skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui)."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/web-artifacts-builder."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/web-artifacts-builder

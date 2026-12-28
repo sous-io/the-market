@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: commit-commands
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the commit-commands Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Streamline your git workflow with simple commands for committing, pushing, and creating pull requests"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/commit-commands."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/commit-commands

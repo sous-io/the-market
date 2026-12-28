@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: frontend-design
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the frontend-design skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/frontend-design."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/frontend-design

@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: claude-md-management
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the claude-md-management Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/claude-md-management."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/claude-md-management

@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: cwc-makers
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the cwc-makers Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Seamless onboarding for the Code-with-Claude Makers Cardputer: one /maker-setup command clones the build-with-claude repo, flashes UIFlow firmware, and installs the Claude Buddy app bundle onto a freshly-plugged-in M5Stack Cardputer-Adv."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/cwc-makers."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/cwc-makers

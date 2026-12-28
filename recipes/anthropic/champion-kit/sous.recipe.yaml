@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: champion-kit
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the champion-kit Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Help Claude Code champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a maturity report."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/champion-kit."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/champion-kit
