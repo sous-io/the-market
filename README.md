@@ -56,6 +56,9 @@ Adding a repository is what trusts it, so read a repository before you add it.
   changed. Changed text raises a recipe's patch version, and an added or removed file its minor
   version. It never raises a major version.
 - `.github/workflows/market-sync.yml` runs it twice a day, checks the result and publishes it.
+- Every mirrored recipe declines proposed changes (its `submissions` block) and names the upstream
+  folder to propose them in. A pull request that edits one fails its check, unless it also changes
+  `market/`, which is how a change to the importer or the sources reaches the recipes.
 - What needs a person goes into one issue, "The market sync needs attention": a new Anthropic item to
   add or refuse, an item that was removed upstream, or a failure. New Orca skills are mirrored without
   asking.

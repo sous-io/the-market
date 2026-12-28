@@ -35,6 +35,8 @@ sources, never the compiled copies. This file is `.sous/memories/project.tpl.md`
 - **The recipes are generated.** Never edit anything under `recipes/<namespace>/<recipe>/` by hand:
   the next sync overwrites it. Change the importer (`market/sync.mjs`) or the sources configuration
   (`market/sources.jsonc`) instead; a fix to the content itself goes upstream.
+  Each recipe's `submissions` block refuses proposals, so `sous repo release --check` fails on this
+  machine for any branch that changes one; the pull request check allows it when `market/` changed too.
 - **Every source is listed in the sources configuration**, including the items that must never be
   mirrored, marked `forbidden` with the reason. Look a source up there before adding it. The README
   section "How the mirror works" has the steps for adding one.
