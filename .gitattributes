@@ -1,0 +1,4 @@
+# >>> sous managed: recipe-repository (do not edit between these markers)
+# Sous hashes recipe files byte for byte, so every checkout keeps LF line endings.
+* text=auto eol=lf
+# <<< sous managed: recipe-repository

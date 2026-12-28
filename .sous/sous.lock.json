@@ -1,0 +1,161 @@
+{
+  "formatVersion": 1,
+  "migratedVersion": "1.7.1",
+  "recipes": {
+    "communication/agent-conduct": {
+      "hash": "sha256-be0a6514af7f35ba4f9f27a8885868b6c6aae6fc682966b5cdf91b85d208959e",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "communication/control-flow",
+        "omakase/house",
+        "workflow/agent-memory",
+        "workflow/autonomous-work",
+        "workflow/sources-of-truth",
+        "workflow/task-files"
+      ],
+      "version": "1.4.2"
+    },
+    "communication/control-flow": {
+      "hash": "sha256-5852eef4ec10bc97933205fa4cf0881e24a5514cc76e565d1832af2cbbe199ad",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house",
+        "workflow/agent-memory",
+        "workflow/autonomous-work",
+        "workflow/sources-of-truth"
+      ],
+      "version": "1.4.0"
+    },
+    "communication/plain-speech": {
+      "hash": "sha256-c00d8ea8e1bfef9959a3fd96400d993358f6db1a42ab35a8d4552a4dc5063a8e",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "communication/agent-conduct",
+        "communication/control-flow",
+        "omakase/house"
+      ],
+      "version": "1.0.4"
+    },
+    "core/sous-skills": {
+      "hash": "sha256-53e61e7f6a1f4a92f4887987dafcb50236c0d39888ee2f5348522c0d8cc42252",
+      "kind": "subscribes",
+      "repo": "sous",
+      "requestedBy": [
+        "project"
+      ],
+      "version": "1.7.1"
+    },
+    "engineering/design-tenets": {
+      "hash": "sha256-325149e283d61f2250484b1c8a0522d3054144e1c66bcd47d1f0e59042155434",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.0.1"
+    },
+    "omakase/house": {
+      "hash": "sha256-4f1b5ebf6166375f6f2edc182debd29fc11e4c434d0803100ddfac23be564409",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "project"
+      ],
+      "version": "1.2.1"
+    },
+    "reasoning/evidence-and-verification": {
+      "hash": "sha256-7ec3e09a0bfbeecfbb9148e2e575f304b5310f84f594c136673e28374638a905",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.1.0"
+    },
+    "tool-usage/cloudflare-tunnels": {
+      "hash": "sha256-14301bf5b02ab95a1af47e25824d6072b8122901e0ee826985a3bc58e22a56ba",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.0.2"
+    },
+    "workflow/agent-memory": {
+      "hash": "sha256-7807e06ad5ed60ffee229c5b061664fbf74fe6804a3e6a44f6d742328e4455ab",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.2.0"
+    },
+    "workflow/autonomous-work": {
+      "hash": "sha256-bc93b55892ac13adfda0c4fe04cdb4e38ece427ed8f38dc642eccbede1d2b151",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house",
+        "workflow/task-files"
+      ],
+      "version": "1.5.1"
+    },
+    "workflow/sources-of-truth": {
+      "hash": "sha256-d641ded8b7a04da4dcdae37ba11cde70fa8bd909171842f712e2f26a59f10f35",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.2.0"
+    },
+    "workflow/sub-agent-delegation": {
+      "hash": "sha256-c4b9dc8db9c9d4ba16c2a600173c57d11e829998b9502b41cbfb0a0331933696",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "communication/control-flow",
+        "omakase/house",
+        "reasoning/evidence-and-verification",
+        "workflow/agent-memory",
+        "workflow/autonomous-work",
+        "workflow/sources-of-truth",
+        "workflow/task-files"
+      ],
+      "version": "1.2.0"
+    },
+    "workflow/task-files": {
+      "hash": "sha256-dfb7dd9754c2e5e8eb619b6ed96962e7c63b75a2205b63ba14046429276b3f9e",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.3.1"
+    },
+    "workflow/worktrees": {
+      "hash": "sha256-45b7c05b62d4104b8df4373fd00461b1330acefc38e9d7223ce4e59df1607d03",
+      "kind": "subscribes",
+      "repo": "the-pantry",
+      "requestedBy": [
+        "omakase/house"
+      ],
+      "version": "1.0.0"
+    }
+  },
+  "repos": {
+    "sous": {
+      "identity": "github.com/sous-io/sous",
+      "indexHash": "sha256-7138a08d65c3f84b6ccb688c386999d191643c3be5532e33f5a4fd89ed09cc07",
+      "url": "https://github.com/sous-io/sous"
+    },
+    "the-pantry": {
+      "identity": "github.com/sous-io/the-pantry",
+      "indexHash": "sha256-f722771d6864262b6295ab93b90dca73ec5ffeaad77e632d65b488ab87af31be",
+      "url": "https://github.com/sous-io/the-pantry"
+    }
+  }
+}

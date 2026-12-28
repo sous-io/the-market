@@ -1,0 +1,9 @@
+# Note: Comments are systematically removed from this file.
+formatVersion: 1
+name: the-market
+description: Agent skills and plugins published outside sous, mirrored and repackaged as sous recipes. Each recipe names the source it came from, the upstream commit, and the license it is published under.
+contribute: https://github.com/sous-io/the-market/blob/main/CONTRIBUTING.md
+namespaces:
+  orca:
+    description: The agent skills of the Orca IDE (stablyai/orca), mirrored from its repository.
+recipes: []
