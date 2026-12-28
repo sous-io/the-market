@@ -2,14 +2,17 @@
 formatVersion: 1
 namespace: orca
 name: orca-cli
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the orca-cli skill from stablyai/orca. Operate Orca-managed worktrees, folder contexts, terminals, repos, automations, worktree comments, and Orca's embedded browser through the `orca` CLI."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/stablyai/orca, under skills/orca-cli."
 x-upstream:
   repository: https://github.com/stablyai/orca
   path: skills/orca-cli
-  commit: 8e1787743aa9d01b6bf02b7eb24d68965bb28d87
+  commit: a93d165137f24e9e9a7b262d2150125f5c7f9f37
   license: MIT

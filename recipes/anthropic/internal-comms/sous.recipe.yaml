@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: internal-comms
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the internal-comms skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/internal-comms."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/internal-comms

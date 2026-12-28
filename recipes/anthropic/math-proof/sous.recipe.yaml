@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: math-proof
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the math-proof Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Two skills for hard mathematics problems, each ending in a self-contained proof.md: /math-proof:solo has the session work the problem itself in stages with a notes file; /math-proof:siege works on it for hours in rounds of judge and worker..."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/math-proof."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/math-proof

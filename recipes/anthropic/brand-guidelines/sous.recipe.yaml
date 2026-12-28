@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: brand-guidelines
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the brand-guidelines skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/brand-guidelines."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/brand-guidelines

@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: skill-creator
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the skill-creator skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Create new skills, modify and improve existing skills, and measure skill performance."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/skill-creator."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/skill-creator

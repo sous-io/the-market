@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: xlsx
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the xlsx skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Use this skill any time a spreadsheet file is the primary input or output."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/xlsx."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/xlsx

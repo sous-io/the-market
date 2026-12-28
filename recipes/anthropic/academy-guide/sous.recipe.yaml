@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: academy-guide
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the academy-guide skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/academy-guide."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/academy-guide

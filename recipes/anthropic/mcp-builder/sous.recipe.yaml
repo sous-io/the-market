@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: mcp-builder
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the mcp-builder skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/mcp-builder."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/mcp-builder

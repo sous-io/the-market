@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: algorithmic-art
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the algorithmic-art skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/algorithmic-art."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/algorithmic-art

@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: code-simplifier
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the code-simplifier Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/code-simplifier."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/code-simplifier

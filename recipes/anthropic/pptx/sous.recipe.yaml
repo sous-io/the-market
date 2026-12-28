@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: pptx
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the pptx skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both."
 contents:
   - kind: skills
     include:
       - skills/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/skills, under skills/pptx."
 x-upstream:
   repository: https://github.com/anthropics/skills
   path: skills/pptx

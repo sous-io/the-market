@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: code-modernization
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the code-modernization Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Guided modernization for any legacy codebase: start with /modernize, get an assessment, an interactive map, the business rules mined from the code, and a plan you approve, then an upgrade, a rewrite or a rebuild with independent proof that..."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/code-modernization."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/code-modernization

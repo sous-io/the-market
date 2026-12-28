@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: mcp-server-dev
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the mcp-server-dev Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Skills for designing and building MCP servers that work seamlessly with Claude — guides you through deployment models (remote HTTP, MCPB, local), tool design patterns, auth, and interactive MCP apps."
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/mcp-server-dev."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/mcp-server-dev

@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: learning-output-style
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the learning-output-style Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Interactive learning mode that requests meaningful code contributions at decision points (mimics the unshipped Learning output style)"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/learning-output-style."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/learning-output-style

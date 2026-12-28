@@ -94,6 +94,9 @@ contents:
   - kind: ${source.kind === "plugin" ? "claude-code-plugin" : "skills"}
     include:
       - ${folder}/**/*
+submissions:
+  allowed: false
+  instead: ${JSON.stringify(`This recipe is a mirror. Propose changes in ${source.repository}, under ${item.upstreamPath}.`)}
 x-upstream:
   repository: ${source.repository}
   path: ${item.upstreamPath}

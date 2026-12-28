@@ -2,12 +2,15 @@
 formatVersion: 1
 namespace: anthropic
 name: feature-dev
-version: 1.0.0
+version: 1.0.1
 description: "Unofficial mirror of the feature-dev Claude Code plugin from anthropics/claude-plugins-official. Not made, endorsed or sanctioned by Anthropic. Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review"
 contents:
   - kind: claude-code-plugin
     include:
       - plugins/**/*
+submissions:
+  allowed: false
+  instead: "This recipe is a mirror. Propose changes in https://github.com/anthropics/claude-plugins-official, under plugins/feature-dev."
 x-upstream:
   repository: https://github.com/anthropics/claude-plugins-official
   path: plugins/feature-dev
