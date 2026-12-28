@@ -16,13 +16,15 @@ recipes:
   - recipes/the-market/*
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-28T11:11:16.253Z
+  generatedAt: 2026-12-28T11:21:40.266Z
   generator: 1.7.1
   namespaces:
     anthropic:
       description: Skills and Claude Code plugins published by Anthropic, mirrored as a convenience for sous users. This is not Anthropic, and the mirror is not made, endorsed or sanctioned by Anthropic.
     orca:
       description: The agent skills of the Orca IDE (stablyai/orca), mirrored from its repository.
+    the-market:
+      description: The Market's own recipe, which tells agents what this repository is and how to use it.
   recipes:
     anthropic/academy-guide:
       description: Unofficial mirror of the academy-guide skill from anthropics/skills. Not made, endorsed or sanctioned by Anthropic. Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub.
@@ -6215,4 +6217,22 @@ published:
           releasedAt: 2026-12-28T11:11:16.253Z
           subscribes: []
           tag: orca/orchestration@1.0.1
+          variables: []
+    the-market/about:
+      description: Tells an agent what The Market (sous-io/the-market) is, when to look there for a skill or plugin, and how to subscribe to what it finds.
+      path: recipes/the-market/about
+      versions:
+        1.0.0:
+          contents:
+            - hash: sha256-4ffda66c6f672871fc128daddc83e69f782ea7ab5aadcc843cfeac0c61b16da6
+              kind: memories
+              name: the-market
+          dependencies: {}
+          depends: []
+          hash: sha256-212e10d29a117f149248cfaa9775dd29905e8a0eab21c7b7920fc3ad51b748ce
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-28T11:21:40.266Z
+          subscribes: []
+          tag: the-market/about@1.0.0
           variables: []
