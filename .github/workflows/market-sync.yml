@@ -65,7 +65,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          FAILED: ${{ failure() || steps.sync.outcome == 'failure' }}
+          FAILED: ${{ job.status == 'failure' || steps.sync.outcome == 'failure' }}
         run: |
           title="The market sync needs attention"
           body="$RUNNER_TEMP/attention.md"
