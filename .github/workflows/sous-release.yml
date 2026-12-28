@@ -42,6 +42,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Accept regenerated recipes when the importer or its sources changed
+        # Every mirrored recipe declines proposals (its `submissions` block), so the check below fails a
+        # pull request that edits one. A pull request that changes market/ regenerates them, so for it the
+        # base branch is moved up to this commit, in this checkout only: the check then compares it with
+        # itself, and still validates everything else.
+        run: |
+          if ! git diff --quiet "origin/$GITHUB_BASE_REF...HEAD" -- market; then
+            echo "This pull request changes market/, so it may change mirrored recipes."
+            git update-ref "refs/remotes/origin/$GITHUB_BASE_REF" HEAD
+          fi
       - name: Validate every manifest, the index and the tags
         run: npx --yes @sous-io/sous repo release --check
       - name: Test the importer

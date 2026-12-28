@@ -78,6 +78,10 @@ test("a new skill becomes a recipe with its license, notice and exact files", as
     assert.equal(repo.read("one/skills/one/run.sh"), "#!/bin/sh\r\necho hi\r\n");
     assert.equal(repo.read("one/skills/one/.gitignore"), "*.pyc\n");
     assert.ok(fs.statSync(path.join(repo.market, "recipes/demo/one/skills/one/run.sh")).mode & 0o100);
+    assert.match(
+        repo.read("one/sous.recipe.yaml"),
+        /^submissions:\n  allowed: false\n  instead: ".*https:\/\/git\.example\.com\/ada\/demo, under skills\/one\."$/m,
+    );
     assert.ok(repo.read("one/skills/one/MIRROR.md").includes(git(repo.upstream, "rev-parse", "HEAD")));
 });
 

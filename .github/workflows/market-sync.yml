@@ -54,9 +54,8 @@ jobs:
             git commit --quiet -m "Sync recipes from their upstream sources"
             git show --stat --format=%s HEAD | tail -n 40
           fi
-      - name: Check every recipe
-        run: npx --yes @sous-io/sous repo release --check
-      - name: Publish every new version
+      - name: Validate every recipe and publish every new version
+        # No separate `--check`: it refuses any change to a mirrored recipe, and the sync is what makes them.
         # Runs even with nothing new, so a release an earlier run could not finish is finished here.
         run: npx --yes @sous-io/sous repo release --ci --push --yes
       - name: Update the issue about what needs a person
