@@ -16,8 +16,8 @@ recipes:
   - recipes/the-market/*
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-28T11:21:40.266Z
-  generator: 1.7.1
+  generatedAt: 2026-12-29T15:09:35.617Z
+  generator: 1.8.0
   namespaces:
     anthropic:
       description: Skills and Claude Code plugins published by Anthropic, mirrored as a convenience for sous users. This is not Anthropic, and the mirror is not made, endorsed or sanctioned by Anthropic.
